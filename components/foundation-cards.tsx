@@ -39,7 +39,6 @@ function FoundationCard({ item, index }: { item: string[]; index: number }) {
     >
       <div className="card-top">
         <span>{number}</span>
-        <span aria-hidden="true">↗</span>
       </div>
       <div className={`foundation-icon ${type}`} aria-hidden="true">
         <i />
@@ -56,7 +55,7 @@ function FoundationCard({ item, index }: { item: string[]; index: number }) {
         href="#project"
         aria-label={`Обсудить ${name.toLowerCase()} фундамент`}
       >
-        Обсудить вариант <span aria-hidden="true">↗</span>
+        Обсудить вариант
       </a>
     </motion.article>
   );

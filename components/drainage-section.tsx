@@ -95,7 +95,7 @@ export function DrainageSection() {
                   href="#project"
                   aria-label={`Обсудить ${type.title.toLowerCase()}`}
                 >
-                  Обсудить решение <span aria-hidden="true">↗</span>
+                  Обсудить решение
                 </a>
               </div>
               <div className="photo-frame drainage-story-photo">

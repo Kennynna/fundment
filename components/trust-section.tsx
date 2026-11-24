@@ -138,7 +138,6 @@ export function TrustSection() {
               </div>
               <div className="estimate-total">
                 <span>Каждая позиция имеет значение</span>
-                <span>↗</span>
               </div>
             </div>
             <h3>Стоимость — в деталях.</h3>
@@ -186,7 +185,7 @@ export function TrustSection() {
             <span>Начнём с них, чтобы обсудить решение.</span>
           </p>
           <a className="btn btn-primary" href="#project">
-            Перейти к моему проекту <span aria-hidden="true">↗</span>
+            Перейти к моему проекту
           </a>
         </div>
       </div>

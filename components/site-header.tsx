@@ -33,7 +33,7 @@ export function SiteHeader() {
           href="#project"
           onClick={() => setOpen(false)}
         >
-          Обсудить проект <span aria-hidden="true">↗</span>
+          Обсудить проект
         </a>
         <button
           type="button"
@@ -71,11 +71,10 @@ export function SiteHeader() {
             <a key={href} href={href} onClick={() => setOpen(false)}>
               <span>0{i + 1}</span>
               {title}
-              <span>↗</span>
             </a>
           ))}
           <a href="#project" onClick={() => setOpen(false)}>
-            <span>06</span>Ваш проект<span>↗</span>
+            <span>06</span>Ваш проект
           </a>
         </nav>
       )}

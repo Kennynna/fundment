@@ -29,7 +29,6 @@ export function SocialContacts() {
     <div className="social-panel">
       <div className="social-panel-heading">
         <span className="eyebrow">На связи с вашим проектом</span>
-        <span aria-hidden="true">↗</span>
       </div>
       <h3>Начнём с разговора</h3>
       <p className="social-intro">
@@ -46,9 +45,6 @@ export function SocialContacts() {
               <span className="social-channel-copy">
                 <strong>{channel.name}</strong>
                 <span>{channel.description}</span>
-              </span>
-              <span className="social-channel-arrow" aria-hidden="true">
-                ↗
               </span>
             </>
           );

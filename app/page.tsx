@@ -52,13 +52,13 @@ export default function Home() {
               <h1 id="hero-title">Фундаменты и дренаж для вашего дома</h1>
               <p className="hero-description">Строим фундаменты под ключ и устраиваем дренаж для частных домов в Подмосковье. От первого общения до сдачи объекта — с одной командой.</p>
               <div className="button-row">
-                <a className="btn btn-primary" href="#project">Обсудить проект <span aria-hidden="true">↗</span></a>
+                <a className="btn btn-primary" href="#project">Обсудить проект</a>
                 <a className="btn btn-secondary" href="#foundations">Посмотреть услуги</a>
               </div>
             </div>
             <div className="hero-services" aria-label="Наши направления">
-              <a className="service-summary" href="#foundations"><span className="summary-top">01 / Строительство <span aria-hidden="true">↗</span></span><h2>Фундаменты</h2><p>4 типа основания под разные задачи</p></a>
-              <a className="service-summary" href="#drainage"><span className="summary-top">02 / Обустройство участка <span aria-hidden="true">↗</span></span><h2>Дренаж</h2><p>Поверхностный и глубинный водоотвод</p></a>
+              <a className="service-summary" href="#foundations"><span className="summary-top">01 / Строительство</span><h2>Фундаменты</h2><p>4 типа основания под разные задачи</p></a>
+              <a className="service-summary" href="#drainage"><span className="summary-top">02 / Обустройство участка</span><h2>Дренаж</h2><p>Поверхностный и глубинный водоотвод</p></a>
             </div>
           </div>
         </section>
@@ -67,7 +67,7 @@ export default function Home() {
             <div className="section-heading"><div><p className="eyebrow">Наши услуги</p><h2 id="foundations-title">Виды фундаментов</h2></div><p>Выбор основания зависит от грунта,<br className="desktop-break" /> нагрузок и конструкции будущего дома.</p></div>
             <div className="foundation-grid">
               {foundations.map(([title, description], i) => (
-                <article className="service-card" key={title}><PhotoPlaceholder label={`${title} фундамент`} tone={i + 1} /><h3>{title}</h3><p>{description}</p><a className="text-link" href="#project" aria-label={`Обсудить ${title.toLowerCase()} фундамент`}>Обсудить вариант <span aria-hidden="true">↗</span></a></article>
+                <article className="service-card" key={title}><PhotoPlaceholder label={`${title} фундамент`} tone={i + 1} /><h3>{title}</h3><p>{description}</p><a className="text-link" href="#project" aria-label={`Обсудить ${title.toLowerCase()} фундамент`}>Обсудить вариант</a></article>
               ))}
             </div>
           </div>
@@ -77,7 +77,12 @@ export default function Home() {
             <div className="section-heading"><div><p className="eyebrow">Водоотведение</p><h2 id="drainage-title">Дренаж участка</h2></div><p>Для дождевой, талой и грунтовой воды.<br className="desktop-break" /> Учитываем рельеф и расположение строений.</p></div>
             <div className="three-grid">
               {drainage.map(([title, label, description], i) => (
-                <article className="service-card" key={title}><PhotoPlaceholder label={`${title} дренаж`} tone={i + 1} /><p className={`card-label tone-${i + 1}`}>{label}</p><h3>{title}</h3><p>{description}</p><a className="text-link" href="#project" aria-label={`Обсудить ${title.toLowerCase()} дренаж`}>Обсудить вариант <span aria-hidden="true">↗</span></a></article>
+                <article className="service-card" key={title}>
+                  <PhotoPlaceholder label={`${title} дренаж`} tone={i + 1} />
+                  <p className={`card-label tone-${i + 1}`}>{label}</p>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
               ))}
             </div>
           </div>
@@ -134,7 +139,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer><div className="wrap footer-row"><a href="#main" className="wordmark">Фаворит<span>—</span>групп<span className="brand-dot">.</span></a><p>© 2026 · Фундаменты и дренаж</p><a className="text-link" href="#main">Наверх ↑</a></div></footer>
+      <footer><div className="wrap footer-row"><a href="#main" className="wordmark">Фаворит<span>—</span>групп<span className="brand-dot">.</span></a><p>© 2026 · Фундаменты и дренаж</p><a className="text-link" href="#main">Наверх</a></div></footer>
     </>
   );
 }
