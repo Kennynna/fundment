@@ -161,7 +161,6 @@ export function FoundationCutaway() {
                 </button>
               ))}
             </div>
-            <p className={styles.sidebarNote}>В готовой плите арматура находится внутри бетона. Здесь элементы разнесены для наглядности.</p>
           </div>
           <div className={`${styles.stage} ${errors ? styles.errorStage : ""}`}>
             <div className={styles.stageToolbar}>
@@ -179,10 +178,6 @@ export function FoundationCutaway() {
           <div className={styles.purpose}><p className={styles.label}>Назначение слоя</p><h3>{layer.name}</h3><p>{layer.purpose}</p></div>
           <div className={`${styles.comparisonCard} ${!errors ? styles.highlightQuality : ""}`}><p className={styles.label}><span aria-hidden="true">+</span> Подход Фаворит-групп</p><p>{layer.quality}</p><strong>{layer.check}</strong></div>
           <div className={`${styles.comparisonCard} ${styles.riskCard} ${errors ? styles.highlightRisk : ""}`}><p className={styles.label}><span aria-hidden="true">!</span> При нарушении технологии</p><p>{layer.risk}</p></div>
-        </div>
-        <div className={styles.footnote}>
-          <p>Учебная схема и условное сравнение, а не оценка других подрядчиков. Состав слоёв, утепление, дренаж и параметры плиты определяются проектом под конкретный участок.</p>
-          <a href="#project">Обсудить мой фундамент <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>

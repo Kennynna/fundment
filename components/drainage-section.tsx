@@ -50,21 +50,7 @@ export function DrainageSection() {
     >
       <div className="wrap">
         <div className="section-heading drainage-heading">
-          <div>
-            <p className="eyebrow">02 / Дренаж участка</p>
-            <h2 id="drainage-title">
-              Вода должна
-              <br />
-              знать своё место.
-            </h2>
-          </div>
-          <p className="section-intro">
-            Три типа дренажа — три разных задачи.
-            <br />
-            Подбираем решение под рельеф,
-            <br />
-            грунт и особенности вашего участка.
-          </p>
+          <h2 id="drainage-title"><span aria-hidden="true">02 /</span> Дренаж участка</h2>
         </div>
         <div className="drainage-stories">
           {drainageTypes.map((type, index) => (
@@ -90,13 +76,6 @@ export function DrainageSection() {
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
-                <a
-                  className="drainage-story-link"
-                  href="#project"
-                  aria-label={`Обсудить ${type.title.toLowerCase()}`}
-                >
-                  Обсудить решение <span aria-hidden="true">↗</span>
-                </a>
               </div>
               <div className="photo-frame drainage-story-photo">
                 <Image

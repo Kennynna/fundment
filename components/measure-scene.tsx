@@ -23,7 +23,6 @@ export function MeasureScene() {
     >
       <div className="measure-caption">
         <span>От замысла — к точному решению</span>
-        <span aria-hidden="true">Масштаб имеет значение</span>
       </div>
       <div className="measure-object">
         <div className="measure-track">

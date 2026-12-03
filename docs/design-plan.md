@@ -18,8 +18,7 @@
 
 ## Материалы
 Изображения сгенерированы встроенным image_gen, не являются фотографиями объектов компании. На странице есть соответствующая отметка. SVG — условная иллюстрация, не рабочая документация. Нет выдуманных отзывов, цен, стажа, адреса, гарантий.
-Оригиналы: public/images/foundation.png, public/images/drainage.png.
-Оптимизированные файлы страницы: public/images/foundation.webp, public/images/drainage.webp.
+На странице используются оптимизированные WebP из `public/images/`.
 
 ### Prompt: foundation
 Use case: photorealistic-natural. Create a premium architectural editorial photograph for a Russian foundation construction and drainage company website. Landscape 3:2 composition. A freshly completed rectangular reinforced concrete slab foundation on a tidy suburban construction site, surrounded by sandy earth, pine trees and birch woodland at the far background. Elevated oblique camera, strong architectural geometry, fine realistic concrete texture, quiet overcast daylight, earthy sand and charcoal palette, subtle fresh olive greenery. No house on slab, no people, no cranes, no lettering, no logos, no watermark, no collage. Realistic construction context, not an engineering diagram. High-end architecture magazine photograph.
@@ -52,7 +51,7 @@ Manrope Variable (200–800), локально через next/font/local. Фа�
 
 Путь посетителя: Hero → краткие принципы → выбор услуги → подробные аргументы доверия → этапы работы и план дома → подготовка запроса. Ссылки ведут к существующим разделам. Финальная форма формирует текст локально; не отправляет заявки и не собирает данные на сервере. Контакты компании ещё не предоставлены.
 
-Новая иллюстрация: `public/images/planning.png`, оптимизированная версия `public/images/planning.webp`, создана встроенным image_gen. Это тематическая визуализация, не рабочий чертёж и не объект компании.
+Иллюстрация `public/images/planning.webp` создана встроенным image_gen. Это тематическая визуализация, не рабочий чертёж и не объект компании.
 
 Проверки: production build и ESLint прошли. `node scripts/smoke-ui.mjs` проверяет 320, 390, 768, 1024 и 1440 px, отсутствие горизонтального переполнения, мобильную навигацию, выбор этапа Hero, раскрытие рулетки со скроллом, подготовку запроса и выбор дренажа, статичное состояние reduced motion, исключения JavaScript и сломанные ресурсы. Все проверки прошли. Буфер обмена автоматически не менялся. Снимки: shots/premium.
 
@@ -62,7 +61,7 @@ Use case: photorealistic-natural. Asset: premium construction company landing pa
 ## Правки по аннотациям браузера
 Последующая правка: раздел дренажа заменён тремя самостоятельными статьями — точечный, линейный и глубинный. На десктопе фото чередуются справа/слева/справа, на телефоне описание всегда перед своей фотографией. В каждом блоке есть назначение, объяснение работы, области применения и переход к мессенджерам.
 
-Новые изображения созданы встроенным image_gen: public/images/drainage-point.png и public/images/drainage-linear.png. На странице используются оптимизированные drainage-point.webp и drainage-linear.webp. Для глубинного сохранено public/images/drainage.webp. Все изображения тематические иллюстрации, не фотографии выполненных компанией работ.
+Иллюстрации созданы встроенным image_gen. На странице используются `drainage-point.webp`, `drainage-linear.webp` и `drainage.webp` из `public/images/`.
 
 ### Prompt: point drainage
 Use case photorealistic-natural. Asset: editorial detail photograph for premium drainage construction services landing page. Wide 3:2 landscape photo. Close ground-level oblique view of a square black cast iron stormwater inlet grate beneath the outlet of a graphite metal downspout beside a minimalist light stone suburban house. The downspout ends several centimeters above the grate, no pipe crossing the grate. Clean beige stone paving carefully graded around the square inlet, a little natural rainwater flowing into its slots, green grass on one side, restrained garden softly out of focus. Clearly show a single point collection drain, not a long channel or buried perforated pipe. Realistic tidy installation, architectural magazine composition, quiet soft overcast daylight, warm neutral natural tones matching concrete and muted green. No people, readable writing, brands, logos or watermark. Illustrative photo, not a client's completed project.

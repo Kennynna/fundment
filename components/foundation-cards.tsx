@@ -2,24 +2,46 @@
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
+import Image from "next/image";
 
 const foundations = [
-  ["01", "Плитный", "Монолитная плита под всей площадью здания.", "slab"],
-  [
-    "02",
-    "Свайный",
-    "Опоры, передающие нагрузку на нижние слои грунта.",
-    "piles",
-  ],
-  ["03", "Ленточный", "Непрерывная опора под несущими стенами.", "strip"],
-  ["04", "Столбчатый", "Отдельные опоры в расчётных точках здания.", "columns"],
+  {
+    name: "Плитный фундамент",
+    description: "Монолитная плита под всей площадью здания.",
+    image: "/images/foundation-slab.webp",
+    alt: "Монолитная бетонная плита в деревянной опалубке",
+  },
+  {
+    name: "Свайный фундамент",
+    description: "Опоры, передающие нагрузку на нижние слои грунта.",
+    image: "/images/foundation-piles.webp",
+    alt: "Бетонные сваи с ростверком и буровая установка",
+  },
+  {
+    name: "Ленточный фундамент",
+    description: "Непрерывная опора под несущими стенами.",
+    image: "/images/foundation-strip.webp",
+    alt: "Бетонные ленты по периметру и под внутренними стенами",
+  },
+  {
+    name: "Столбчатый фундамент",
+    description: "Отдельные опоры в расчётных точках здания.",
+    image: "/images/foundation-columns.webp",
+    alt: "Отдельные бетонные опоры на участке",
+  },
 ];
 
-function FoundationCard({ item, index }: { item: string[]; index: number }) {
+function FoundationCard({
+  item,
+  index,
+}: {
+  item: (typeof foundations)[number];
+  index: number;
+}) {
   const ref = useRef<HTMLElement>(null);
   const seen = useInView(ref, { once: true, amount: 0.12 });
   const reduced = useReducedMotion();
-  const [number, name, description, type] = item;
+  const { name, description, image, alt } = item;
   return (
     <motion.article
       ref={ref}
@@ -35,37 +57,26 @@ function FoundationCard({ item, index }: { item: string[]; index: number }) {
         delay: reduced ? 0 : index * 0.13,
         ease: [0.22, 1, 0.36, 1],
       }}
-      onFocusCapture={() => ref.current?.style.setProperty("opacity", "1")}
     >
-      <div className="card-top">
-        <span>{number}</span>
-      </div>
-      <div className={`foundation-icon ${type}`} aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
       <h3>{name}</h3>
-      <p>{description}</p>
-      <a
-        className="foundation-cta"
-        href="#project"
-        aria-label={`Обсудить ${name.toLowerCase()} фундамент`}
-      >
-        Обсудить вариант <span aria-hidden="true">↗</span>
-      </a>
+      <figure className="foundation-card-photo" tabIndex={0}>
+        <Image
+          src={image}
+          alt={alt}
+          fill
+          sizes="(max-width: 370px) calc(100vw - 72px), (max-width: 760px) calc(50vw - 42px), (max-width: 1440px) calc(25vw - 42px), 280px"
+        />
+        <figcaption>{description}</figcaption>
+      </figure>
     </motion.article>
   );
 }
 
 export function FoundationCards() {
   return (
-    <div className="foundation-grid">
+    <div id="foundation-examples-title" className="foundation-grid">
       {foundations.map((item, index) => (
-        <FoundationCard key={item[3]} item={item} index={index} />
+        <FoundationCard key={item.name} item={item} index={index} />
       ))}
     </div>
   );

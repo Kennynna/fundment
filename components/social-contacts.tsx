@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-// Replace null with the company's verified URLs when contacts are supplied.
+// Replace the placeholder values with the company's verified URLs when supplied.
 const channels: {
   name: string;
   icon: string;
@@ -12,7 +12,7 @@ const channels: {
     name: "Telegram",
     icon: "/icons/telegram.svg",
     description: "Проект, вопросы и фотографии участка",
-    url: null,
+    url: "/blank.html",
     className: "telegram",
   },
   {
@@ -27,10 +27,6 @@ const channels: {
 export function SocialContacts() {
   return (
     <div className="social-panel">
-      <div className="social-panel-heading">
-        <span className="eyebrow">На связи с вашим проектом</span>
-        <span aria-hidden="true">↗</span>
-      </div>
       <h3>
         Начнём
         <br />с разговора.
@@ -50,9 +46,6 @@ export function SocialContacts() {
               <span className="social-channel-copy">
                 <strong>{channel.name}</strong>
                 <span>{channel.description}</span>
-              </span>
-              <span className="social-channel-arrow" aria-hidden="true">
-                ↗
               </span>
             </>
           );

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { DrainageSection } from "@/components/drainage-section";
-import { ConstructionHero } from "@/components/construction-hero";
+import heroPhoto from "@/public/images/hero-foundation.webp";
 import { SiteHeader } from "@/components/site-header";
 import { TrustSection } from "@/components/trust-section";
 import { SocialContacts } from "@/components/social-contacts";
@@ -40,13 +40,17 @@ export default function Home() {
                 объекта
               </div>
             </div>
-            <ConstructionHero />
+            <Image
+              className="hero-photo"
+              src={heroPhoto}
+              alt=""
+              sizes="(max-width: 760px) 100vw, (max-width: 1400px) 53vw, 685px"
+              fetchPriority="high"
+              loading="eager"
+            />
           </div>
           <div className="wrap hero-foot">
-            <span>Работаем с частными заказчиками в Подмосковье</span>
-            <a href="#foundations">
-              Узнать больше <span aria-hidden="true">↓</span>
-            </a>
+            <p>Работаем с частными заказчиками в Подмосковье</p>
           </div>
         </section>
         <div className="trust-ribbon">
@@ -70,18 +74,38 @@ export default function Home() {
               <div>
                 <p className="eyebrow">01 / Фундаменты</p>
                 <h2>
-                  У каждого дома —<br />
-                  своё основание.
+                  Подберём своё основание<br className="desktop-break" /> для каждого дома
                 </h2>
               </div>
-              <p className="section-intro">
-                Четыре типа фундаментов.
-                <br />
-                Выбор зависит от грунта, нагрузок
-                <br />и проекта будущего здания.
-              </p>
             </div>
             <FoundationCards />
+          </div>
+        </section>
+        <section className="section monolith" aria-labelledby="monolith-title">
+          <div className="wrap">
+            <div className="section-heading">
+              <h2 id="monolith-title">Сложные монолитные конструкции</h2>
+              <p className="section-intro">
+                Работаем с монолитным железобетоном по проекту, в том числе
+                с многоуровневыми конструкциями и элементами нестандартной формы.
+              </p>
+            </div>
+            <div className="monolith-grid">
+              <Image
+                src="/images/monolith-frame.webp"
+                alt="Многоуровневая монолитная конструкция с бетонными стенами и лестницами"
+                width={1440}
+                height={1440}
+                sizes="(max-width: 760px) 100vw, (max-width: 1440px) 50vw, 650px"
+              />
+              <Image
+                src="/images/monolith-arches.webp"
+                alt="Монолитная конструкция с криволинейными стенами и арочными проёмами"
+                width={1440}
+                height={1440}
+                sizes="(max-width: 760px) 100vw, (max-width: 1440px) 50vw, 650px"
+              />
+            </div>
           </div>
         </section>
         <FoundationCutaway />
@@ -161,7 +185,6 @@ export default function Home() {
                 <span>Проект или эскиз</span>
               </div>
               <div className="project-reassurance">
-                <span aria-hidden="true">+</span>
                 <p>
                   Нет готового проекта?
                   <br />
@@ -175,15 +198,15 @@ export default function Home() {
       </main>
       <footer>
         <div className="wrap footer-row">
-          <a href="#" className="wordmark">
-            Фаворит<span>—</span>групп<span className="brand-dot">.</span>
-          </a>
+          <div className="footer-contact">
+            <p>Контакты</p>
+            <a href="tel:+78888888888">+7 (888) 888-88-88</a>
+          </div>
           <p>Фундаменты и дренаж · Московская область</p>
           <a href="#main">Наверх ↑</a>
         </div>
         <div className="wrap footer-bottom">
           <span>© 2026 Фаворит-групп</span>
-          <span>Изображения — тематические визуализации</span>
         </div>
       </footer>
     </>
