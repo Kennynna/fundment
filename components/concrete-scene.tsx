@@ -223,7 +223,7 @@ export function ConcreteScene() {
               </motion.p>
             </div>
             <span className="pour-scroll-hint">
-              Продолжайте прокрутку <span aria-hidden="true">↓</span>
+              Продолжайте прокрутку
             </span>
           </div>
           <div className="pour-timeline">

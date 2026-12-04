@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { TopicIcon } from "./topic-icon";
+
+const menuIcons = ["foundation", "drainage", "standards", "approach"] as const;
 
 const links = [
   ["#foundations", "Фундаменты"],
@@ -27,13 +30,7 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-        <a
-          className="header-project"
-          href="#project"
-          onClick={() => setOpen(false)}
-        >
-          Ваш проект <span aria-hidden="true">↗</span>
-        </a>
+
         <button
           type="button"
           className="menu-button"
@@ -70,12 +67,9 @@ export function SiteHeader() {
             <a key={href} href={href} onClick={() => setOpen(false)}>
               <span>0{i + 1}</span>
               {title}
-              <span>↗</span>
+              <span aria-hidden="true"><TopicIcon name={menuIcons[i]} /></span>
             </a>
           ))}
-          <a href="#project" onClick={() => setOpen(false)}>
-            <span>05</span>Ваш проект<span>↗</span>
-          </a>
         </nav>
       )}
     </header>

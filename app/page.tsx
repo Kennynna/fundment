@@ -33,7 +33,7 @@ export default function Home() {
                 вашем участке.
               </p>
               <a className="btn btn-primary" href="#foundations">
-                Выбрать фундамент <span aria-hidden="true">↗</span>
+                Выбрать фундамент
               </a>
               <div className="hero-note">
                 <span className="note-line" /> От первого разговора до сдачи
@@ -54,25 +54,22 @@ export default function Home() {
           </div>
         </section>
         <div className="trust-ribbon">
-          <div className="wrap">
+          <ul className="wrap">
             {[
               "Обязательный проект",
               "Строительство по нормам",
               "Подробная смета",
               "Оснащённые бригады",
-            ].map((item, index) => (
-              <a href="#standards" key={item}>
-                <span>0{index + 1}</span>
-                {item}
-              </a>
+            ].map((item) => (
+              <li key={item}>{item}</li>
             ))}
-          </div>
+          </ul>
         </div>
         <section id="foundations" className="section foundations">
           <div className="wrap">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">01 / Фундаменты</p>
+                <p className="eyebrow">Фундаменты</p>
                 <h2>
                   Подберём своё основание<br className="desktop-break" /> для каждого дома
                 </h2>
@@ -81,6 +78,7 @@ export default function Home() {
             <FoundationCards />
           </div>
         </section>
+        <DrainageSection />
         <section className="section monolith" aria-labelledby="monolith-title">
           <div className="wrap">
             <div className="section-heading">
@@ -110,13 +108,12 @@ export default function Home() {
         </section>
         <FoundationCutaway />
         <ConcreteScene />
-        <DrainageSection />
         <TrustSection />
         <section id="approach" className="section approach">
           <div className="wrap">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">04 / Путь к результату</p>
+                <p className="eyebrow">Путь к результату</p>
                 <h2>
                   Фундамент под ключ.
                   <br />От участка до сдачи.
@@ -169,7 +166,7 @@ export default function Home() {
         <section id="project" className="project-section">
           <div className="wrap project-conversion">
             <div className="project-conversion-copy">
-              <p className="eyebrow">05 / Ваш следующий шаг</p>
+              <p className="eyebrow">Ваш следующий шаг</p>
               <h2>
                 Дом начинается
                 <br />с вашего участка.
@@ -203,7 +200,7 @@ export default function Home() {
             <a href="tel:+78888888888">+7 (888) 888-88-88</a>
           </div>
           <p>Фундаменты и дренаж · Московская область</p>
-          <a href="#main">Наверх ↑</a>
+          <a href="#main">Наверх</a>
         </div>
         <div className="wrap footer-bottom">
           <span>© 2026 Фаворит-групп</span>

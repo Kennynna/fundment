@@ -3,7 +3,6 @@ import Image from "next/image";
 const drainageTypes = [
   {
     id: "point",
-    number: "01",
     label: "Локальный сбор воды",
     title: "Точечный дренаж",
     description:
@@ -15,7 +14,6 @@ const drainageTypes = [
   },
   {
     id: "linear",
-    number: "02",
     label: "Вода под контролем по всей линии",
     title: "Линейный дренаж",
     description:
@@ -28,7 +26,6 @@ const drainageTypes = [
   },
   {
     id: "deep",
-    number: "03",
     label: "Решение под поверхностью",
     title: "Глубинный дренаж",
     description:
@@ -50,7 +47,7 @@ export function DrainageSection() {
     >
       <div className="wrap">
         <div className="section-heading drainage-heading">
-          <h2 id="drainage-title"><span aria-hidden="true">02 /</span> Дренаж участка</h2>
+          <h2 id="drainage-title">Дренаж участка</h2>
         </div>
         <div className="drainage-stories">
           {drainageTypes.map((type, index) => (
@@ -61,10 +58,7 @@ export function DrainageSection() {
               aria-labelledby={`drainage-${type.id}-title`}
             >
               <div className="drainage-story-copy">
-                <p className="drainage-story-label">
-                  <span>{type.number}</span>
-                  {type.label}
-                </p>
+                <p className="drainage-story-label">{type.label}</p>
                 <h3 id={`drainage-${type.id}-title`}>{type.title}</h3>
                 <p className="drainage-story-description">{type.description}</p>
                 <p className="drainage-story-detail">{type.detail}</p>

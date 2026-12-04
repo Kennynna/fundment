@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { TopicIcon } from "./topic-icon";
 import styles from "./foundation-cutaway.module.css";
 
 const layers = [
@@ -157,7 +158,7 @@ export function FoundationCutaway() {
                 <button key={item.id} type="button" className={`${styles.layerButton} ${selected === item.id ? styles.selected : ""}`} aria-pressed={selected === item.id} aria-controls={detailId} onClick={() => setSelected(item.id)}>
                   <span className={styles.layerIndex}>0{i + 1}</span>
                   <span><strong>{item.name}</strong><small>{item.subtitle}</small></span>
-                  <span className={styles.layerArrow} aria-hidden="true">↗</span>
+                  <span className={styles.layerIcon} aria-hidden="true"><TopicIcon name="layers" /></span>
                 </button>
               ))}
             </div>

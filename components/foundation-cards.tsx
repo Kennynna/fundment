@@ -181,7 +181,7 @@ export function FoundationCards() {
         )}
         {foundation && count > 1 && (
           <div className="foundation-gallery-controls">
-            <button type="button" aria-label="Предыдущее фото" onClick={() => showPhoto(-1)}>‹</button>
+            <button type="button" aria-label="Предыдущее фото" onClick={() => showPhoto(-1)}>Назад</button>
             <div className="foundation-gallery-thumbnails" role="group" aria-label="Фотографии фундамента">
               {foundation.photos.map((item, index) => (
                 <button
@@ -195,7 +195,7 @@ export function FoundationCards() {
                 </button>
               ))}
             </div>
-            <button type="button" aria-label="Следующее фото" onClick={() => showPhoto(1)}>›</button>
+            <button type="button" aria-label="Следующее фото" onClick={() => showPhoto(1)}>Далее</button>
             <span className="sr-only" aria-live="polite">Фото {photoIndex + 1} из {count}</span>
           </div>
         )}

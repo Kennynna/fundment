@@ -189,6 +189,7 @@ h1 > span {
   justify-content: space-between;
   align-items: center;
   gap: 42px;
+  cursor: pointer;
   min-height: 54px;
   padding: 16px 24px;
   font-size: 14px;
@@ -208,9 +209,6 @@ h1 > span {
 }
 .btn:active {
   transform: translateY(1px);
-}
-.btn > span {
-  font-size: 20px;
 }
 .hero-note {
   font-size: 12px;
@@ -334,14 +332,20 @@ html:has(.foundation-gallery[open]) {
   font-size: clamp(21px, 3vw, 34px);
   letter-spacing: -0.035em;
 }
+.foundation-gallery-header button {
+  flex: 0 0 44px;
+  font-size: 26px;
+}
 .foundation-gallery-header button,
 .foundation-gallery-controls > button {
-  flex: 0 0 44px;
   height: 44px;
   border: 1px solid var(--line);
   color: var(--ink);
-  font-size: 26px;
   line-height: 1;
+}
+.foundation-gallery-controls > button {
+  padding-inline: 8px;
+  font-size: 13px;
 }
 .foundation-gallery-header button:hover,
 .foundation-gallery-controls > button:hover {
@@ -441,13 +445,13 @@ html:has(.foundation-gallery[open]) {
   flex-shrink: 0;
 }
 .replay {
-  width: 44px;
+  padding-inline: 12px;
   height: 44px;
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: 3px;
   background: none;
   color: var(--ink);
-  font-size: 20px;
+  font-size: 12px;
   flex-shrink: 0;
 }
 .replay:hover {
@@ -779,7 +783,6 @@ footer {
   }
   .mobile-menu a span:last-child {
     margin-left: auto;
-    font-size: 22px;
   }
   .hero {
     min-height: auto;
@@ -1044,30 +1047,25 @@ footer {
 .trust-ribbon > .wrap {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
 }
-.trust-ribbon a {
+.trust-ribbon li {
   min-height: 84px;
   display: flex;
   align-items: center;
-  gap: 14px;
   padding: 20px 24px;
   border-right: 1px solid var(--line);
-  font-size: 13px;
-  transition: background 0.2s;
+  font-size: clamp(15px, 1.55vw, 19px);
+  font-weight: 700;
+  line-height: 1.35;
 }
-.trust-ribbon a:first-child {
+.trust-ribbon li:first-child {
   padding-left: 0;
 }
-.trust-ribbon a:last-child {
+.trust-ribbon li:last-child {
   border-right: 0;
   padding-right: 0;
-}
-.trust-ribbon a > span:first-child {
-  font-size: 10px;
-  color: var(--accent);
-}
-.trust-ribbon a:hover {
-  background: #e7e9df;
 }
 .foundation-card {
   position: relative;
@@ -1265,10 +1263,6 @@ footer {
   border: none;
   padding-top: 12px;
   font-size: 10px;
-}
-.estimate-total > span:last-child {
-  margin-left: auto;
-  font-size: 17px;
 }
 .trust-estimate p {
   color: #716752;
@@ -1484,10 +1478,8 @@ footer {
   color: #748368;
 }
 @media (max-width: 1100px) {
-  .trust-ribbon a {
-    gap: 8px;
+  .trust-ribbon li {
     padding-inline: 14px;
-    font-size: 11px;
   }
   .trust-card {
     padding: 28px;
@@ -1522,19 +1514,18 @@ footer {
   .trust-ribbon > .wrap {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .trust-ribbon a {
+  .trust-ribbon li {
     min-height: 66px;
-    font-size: 10px;
     padding: 16px 12px;
   }
-  .trust-ribbon a:nth-child(2) {
+  .trust-ribbon li:nth-child(2) {
     padding-right: 0;
     border-right: 0;
   }
-  .trust-ribbon a:nth-child(3) {
+  .trust-ribbon li:nth-child(3) {
     padding-left: 0;
   }
-  .trust-ribbon a:nth-child(-n + 2) {
+  .trust-ribbon li:nth-child(-n + 2) {
     border-bottom: 1px solid var(--line);
   }
   .foundation-card {
@@ -1760,9 +1751,6 @@ footer {
   align-items: center;
   gap: 22px;
   white-space: nowrap;
-}
-.pour-scroll-hint > span {
-  font-size: 20px;
 }
 .pour-timeline {
   flex-shrink: 0;
@@ -2036,17 +2024,6 @@ footer {
 .drainage-heading {
   margin-bottom: 56px;
 }
-.drainage-heading h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4em;
-}
-.drainage-heading h2 span {
-  color: var(--accent);
-  font-size: 0.48em;
-  letter-spacing: 0;
-  white-space: nowrap;
-}
 .drainage-stories {
   display: grid;
   gap: 56px;
@@ -2066,18 +2043,10 @@ footer {
   padding-block: 8px;
 }
 .drainage-story-label {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   color: var(--muted);
   font-size: 11px;
   line-height: 1.6;
   margin-bottom: 24px;
-}
-.drainage-story-label > span {
-  color: var(--accent);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
 }
 .drainage-story h3 {
   font-size: clamp(28px, 2.9vw, 40px);

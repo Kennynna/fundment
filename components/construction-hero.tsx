@@ -251,7 +251,7 @@ export function ConstructionHero() {
                 : "Повторить этапы строительства"
             }
           >
-            {playing ? "Ⅱ" : "↻"}
+            {playing ? "Пауза" : "Повторить"}
           </button>
         )}
       </div>

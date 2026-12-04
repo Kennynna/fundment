@@ -11,8 +11,8 @@
 .layerIndex { align-self: flex-start; margin-top: 3px; color: #616c56; font-size: 11px; }
 .layerButton strong { display: block; font-size: 16px; font-weight: 600; }
 .layerButton small { display: block; margin-top: 6px; color: #606b58; font-size: 11px; line-height: 1.45; }
-.layerArrow { margin-left: auto; color: #526049; opacity: 0; }
-.selected .layerArrow, .layerButton:hover .layerArrow { opacity: 1; }
+.layerIcon { margin-left: auto; color: #526049; opacity: 0; }
+.selected .layerIcon, .layerButton:hover .layerIcon { opacity: 1; }
 .stage { display: flex; flex-direction: column; min-width: 0; padding: 24px 28px; background: #e9ecdf; transition: background 200ms; }
 .errorStage { background: #eee8de; }
 .stageToolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -61,7 +61,7 @@
   .layerList { display: flex; gap: 8px; flex-wrap: wrap; }
   .layerButton { gap: 8px; width: auto; min-height: 44px; padding: 10px 12px; border-color: #d3d8ca; }
   .layerButton strong { font-size: 13px; }
-  .layerButton small, .layerArrow { display: none; }
+  .layerButton small, .layerIcon { display: none; }
   .layerIndex { align-self: auto; margin: 0; }
   .stage { padding: 20px 16px; }
   .stageToolbar { align-items: stretch; }
