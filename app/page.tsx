@@ -1,7 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { DrainageSection } from "@/components/drainage-section";
 import heroPhoto from "@/public/images/hero-foundation.webp";
-import { SiteHeader } from "@/components/site-header";
 import { TrustSection } from "@/components/trust-section";
 import { SocialContacts } from "@/components/social-contacts";
 import { FoundationCards } from "@/components/foundation-cards";
@@ -11,8 +11,6 @@ import { FoundationCutaway } from "@/components/foundation-cutaway";
 
 export default function Home() {
   return (
-    <>
-      <SiteHeader />
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap hero-grid">
@@ -76,6 +74,9 @@ export default function Home() {
               </div>
             </div>
             <FoundationCards />
+            <Link id="foundation-calculator" className="foundation-calculator-link" href="/calculator">
+              Рассчитать ленточный фундамент
+            </Link>
           </div>
         </section>
         <DrainageSection />
@@ -172,7 +173,7 @@ export default function Home() {
                 <br />с вашего участка.
               </h2>
               <p>
-                Напишите нам в удобном мессенджере. Обсудим будущий дом, условия
+                Напишите или позвоните нам. Обсудим будущий дом, условия
                 участка в Московской области, состав работ и сроки строительства
                 фундамента или устройства дренажа.
               </p>
@@ -193,19 +194,5 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer>
-        <div className="wrap footer-row">
-          <div className="footer-contact">
-            <p>Контакты</p>
-            <a href="tel:+78888888888">+7 (888) 888-88-88</a>
-          </div>
-          <p>Фундаменты и дренаж · Московская область</p>
-          <a href="#main">Наверх</a>
-        </div>
-        <div className="wrap footer-bottom">
-          <span>© 2026 Фаворит-групп</span>
-        </div>
-      </footer>
-    </>
   );
 }

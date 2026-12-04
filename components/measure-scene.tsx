@@ -43,9 +43,6 @@ export function MeasureScene() {
         <div className="measure-housing">
           <span className="measure-reel" />
           <span className="measure-lock" />
-          <span className="measure-label">
-            ФГ<span>ТОЧНОСТЬ В ОСНОВЕ</span>
-          </span>
         </div>
       </div>
     </div>

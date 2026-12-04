@@ -1,35 +1,49 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { TopicIcon } from "./topic-icon";
 
-const menuIcons = ["foundation", "drainage", "standards", "approach"] as const;
+const calculatorLink = { href: "/calculator", title: "Калькулятор", icon: "calculator" } as const;
 
 const links = [
-  ["#foundations", "Фундаменты"],
-  ["#drainage", "Дренаж"],
-  ["#standards", "Принципы"],
-  ["#approach", "Подход"],
-];
+  { href: "/#foundations", title: "Фундаменты", icon: "foundation" },
+  { href: "/#drainage", title: "Дренаж", icon: "drainage" },
+  { href: "/#standards", title: "Принципы", icon: "standards" },
+  { href: "/#approach", title: "Подход", icon: "approach" },
+  calculatorLink,
+] as const;
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
   return (
     <header className="site-header">
       <a href="#main" className="skip-link">
         К содержимому
       </a>
       <div className="wrap header-row">
-        <a href="#" className="wordmark" onClick={() => setOpen(false)}>
+        <Link href="/" className="wordmark" onClick={() => setOpen(false)}>
           Фаворит<span>—</span>групп<span className="brand-dot">.</span>
-        </a>
+        </Link>
         <nav className="desktop-nav" aria-label="Основная навигация">
-          {links.map(([href, title]) => (
-            <a key={href} href={href}>
+          {links.map(({ href, title }) => (
+            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
               {title}
-            </a>
+            </Link>
           ))}
         </nav>
+
+        <Link
+          className="mobile-calculator-link"
+          href={calculatorLink.href}
+          aria-current={pathname === calculatorLink.href ? "page" : undefined}
+          onClick={() => setOpen(false)}
+        >
+          {calculatorLink.title}
+        </Link>
 
         <button
           type="button"
@@ -63,12 +77,12 @@ export function SiteHeader() {
             }
           }}
         >
-          {links.map(([href, title], i) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>
-              <span>0{i + 1}</span>
+          {links.map(({ href, title, icon }, i) => (
+            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>
+              <span aria-hidden="true">0{i + 1}</span>
               {title}
-              <span aria-hidden="true"><TopicIcon name={menuIcons[i]} /></span>
-            </a>
+              <span aria-hidden="true"><TopicIcon name={icon} /></span>
+            </Link>
           ))}
         </nav>
       )}

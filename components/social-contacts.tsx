@@ -1,25 +1,19 @@
 import Image from "next/image";
+import { contactDetails } from "@/lib/contact-details";
 
-// Replace the placeholder values with the company's verified URLs when supplied.
-const channels: {
-  name: string;
-  icon: string;
-  description: string;
-  url: string | null;
-  className: string;
-}[] = [
+const channels = [
   {
     name: "Telegram",
     icon: "/icons/telegram.svg",
     description: "Проект, вопросы и фотографии участка",
-    url: "/blank.html",
+    url: contactDetails.telegram,
     className: "telegram",
   },
   {
     name: "WhatsApp",
     icon: "/icons/whatsapp.svg",
     description: "Обсудить фундамент или дренаж",
-    url: null,
+    url: contactDetails.whatsapp,
     className: "whatsapp",
   },
 ];
@@ -37,43 +31,38 @@ export function SocialContacts() {
         Расскажите о задаче и приложите проект, если он уже есть.
       </p>
       <div className="social-channels">
-        {channels.map((channel) => {
-          const content = (
-            <>
-              <span className="social-icon">
-                <Image src={channel.icon} alt="" width={36} height={36} />
-              </span>
-              <span className="social-channel-copy">
-                <strong>{channel.name}</strong>
-                <span>{channel.description}</span>
-              </span>
-            </>
-          );
-          return channel.url ? (
-            <a
-              key={channel.name}
-              className={`social-channel ${channel.className}`}
-              href={channel.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {content}
-            </a>
-          ) : (
-            <div
-              key={channel.name}
-              className={`social-channel ${channel.className} social-channel-demo`}
-              aria-label={`${channel.name}: демонстрационный контакт`}
-            >
-              {content}
-            </div>
-          );
-        })}
+        {channels.map((channel) => (
+          <a
+            key={channel.name}
+            className={`social-channel ${channel.className}`}
+            href={channel.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="social-icon">
+              <Image src={channel.icon} alt="" width={36} height={36} />
+            </span>
+            <span className="social-channel-copy">
+              <strong>{channel.name}</strong>
+              <span>{channel.description}</span>
+            </span>
+          </a>
+        ))}
       </div>
-      <p className="social-demo-note">
-        <span aria-hidden="true">+</span> Демонстрационный блок. Контакты
-        компании появятся здесь.
-      </p>
+      <dl className="social-contact-details">
+        <div>
+          <dt>Мессенджеры</dt>
+          <dd>{contactDetails.messengerPhone}</dd>
+        </div>
+        <div>
+          <dt>Телефон для звонков</dt>
+          <dd><a href={contactDetails.phoneLink}>{contactDetails.phone}</a></dd>
+        </div>
+        <div>
+          <dt>Электронная почта</dt>
+          <dd><a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a></dd>
+        </div>
+      </dl>
     </div>
   );
 }

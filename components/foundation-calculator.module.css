@@ -1,0 +1,61 @@
+.section {
+  padding-block: clamp(32px, 5vw, 72px);
+  background: var(--paper);
+}
+
+.title {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.description {
+  max-width: 46ch;
+  margin-top: 16px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.quote {
+  max-width: 400px;
+  padding: 18px 20px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 14px;
+}
+
+.link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  /* The embedded calculator does not report its height. Leave room for expanded inputs and results. */
+  height: 300rem;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .frame {
+    height: 350rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .frame {
+    /* A narrow iframe cannot reflow the embedded form past its own minimum width. */
+    min-width: 340px;
+    zoom: 0.77;
+  }
+}
