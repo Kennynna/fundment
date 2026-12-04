@@ -269,14 +269,14 @@ h1 > span {
   line-height: 1.4;
   transition: opacity 250ms ease;
 }
-.foundation-card-photo:focus-visible figcaption {
+.foundation-card:focus-within .foundation-card-photo figcaption {
   opacity: 1;
 }
 @media (hover: hover) and (pointer: fine) {
   .foundation-card-photo figcaption {
     opacity: 0;
   }
-  .foundation-card-photo:focus-visible figcaption,
+  .foundation-card:focus-within .foundation-card-photo figcaption,
   .foundation-card:hover .foundation-card-photo figcaption {
     opacity: 1;
   }
@@ -286,9 +286,96 @@ h1 > span {
     }
   }
 }
-.foundation-card-photo:focus-visible {
+.foundation-gallery-trigger {
+  align-self: flex-start;
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+}
+.foundation-gallery-trigger::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  content: "";
+}
+.foundation-gallery-trigger:focus-visible {
+  outline-offset: 2px;
+}
+html:has(.foundation-gallery[open]) {
+  overflow: hidden;
+}
+.foundation-gallery {
+  width: min(94vw, 880px);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: clamp(14px, 2.5vw, 28px);
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.foundation-gallery::backdrop {
+  background: rgb(20 25 21 / 78%);
+}
+.foundation-gallery-header,
+.foundation-gallery-controls,
+.foundation-gallery-thumbnails {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.foundation-gallery-header {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.foundation-gallery-header h2 {
+  margin: 0;
+  font-size: clamp(21px, 3vw, 34px);
+  letter-spacing: -0.035em;
+}
+.foundation-gallery-header button,
+.foundation-gallery-controls > button {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1;
+}
+.foundation-gallery-header button:hover,
+.foundation-gallery-controls > button:hover {
+  background: var(--surface);
+}
+.foundation-gallery-stage {
+  position: relative;
+  height: min(72vw, 62dvh);
+  background: var(--ink);
+  touch-action: pan-y pinch-zoom;
+}
+.foundation-gallery-stage img {
+  object-fit: contain;
+}
+.foundation-gallery-controls {
+  justify-content: center;
+  margin-top: 14px;
+}
+.foundation-gallery-thumbnails {
+  gap: 8px;
+  padding: 6px;
+  overflow-x: auto;
+}
+.foundation-gallery-thumbnails button {
+  position: relative;
+  flex: 0 0 clamp(36px, 9vw, 56px);
+  aspect-ratio: 1;
+}
+.foundation-gallery-thumbnails button[aria-pressed="true"] {
   outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline-offset: 2px;
+}
+.foundation-gallery-thumbnails img {
+  object-fit: cover;
 }
 @media (prefers-reduced-motion: reduce) {
   .foundation-card-photo img,
