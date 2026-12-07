@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { m, useScroll, useTransform } from "motion/react";
 
 export function MeasureScene() {
   const ref = useRef<HTMLDivElement>(null);
@@ -26,7 +26,7 @@ export function MeasureScene() {
       </div>
       <div className="measure-object">
         <div className="measure-track">
-          <motion.div className="measure-tape" style={{ clipPath }}>
+          <m.div className="measure-tape" style={{ clipPath }}>
             <div className="measure-ticks" />
             {Array.from({ length: 10 }, (_, index) => (
               <span
@@ -38,7 +38,7 @@ export function MeasureScene() {
               </span>
             ))}
             <span className="measure-hook" />
-          </motion.div>
+          </m.div>
         </div>
         <div className="measure-housing">
           <span className="measure-reel" />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { m, useScroll, useTransform } from "motion/react";
 
 export function ConcreteScene() {
   const ref = useRef<HTMLElement>(null);
@@ -63,7 +63,7 @@ export function ConcreteScene() {
               </title>
               <defs>
                 <clipPath id={clipId}>
-                  <motion.rect
+                  <m.rect
                     className="pour-fill-window"
                     x="240"
                     y="75"
@@ -116,7 +116,7 @@ export function ConcreteScene() {
                   );
                 })}
               </g>
-              <motion.g className="pour-half" style={{ x: leftX }}>
+              <m.g className="pour-half" style={{ x: leftX }}>
                 <path
                   d="M220 215 500 75v23L252 222 500 346v26L220 232Z"
                   fill="#b89b73"
@@ -130,8 +130,8 @@ export function ConcreteScene() {
                   <path d="m270 240v26m70 9v26m70 10v26M285 187v-16m90-29v-16m90-29V81" />
                 </g>
                 <path d="m270 234 230 117" stroke="#e2cfaa" opacity=".5" />
-              </motion.g>
-              <motion.g className="pour-half" style={{ x: rightX }}>
+              </m.g>
+              <m.g className="pour-half" style={{ x: rightX }}>
                 <path
                   d="m500 75 280 140v17L500 372v-26l248-124L500 98Z"
                   fill="#a48a66"
@@ -142,7 +142,7 @@ export function ConcreteScene() {
                 <g stroke="#8a775a" strokeWidth="2">
                   <path d="m550 330v28m70-64v28m70-63v28M555 102V86m90 61v-16m90 61v-16" />
                 </g>
-              </motion.g>
+              </m.g>
               <g className="pour-concrete" clipPath={`url(#${clipId})`}>
                 <path
                   d="m258 216 242 121 242-121v18L500 355 258 234Z"
@@ -161,7 +161,7 @@ export function ConcreteScene() {
                   strokeWidth="1"
                 />
               </g>
-              <motion.g
+              <m.g
                 className="pour-stream"
                 style={{ opacity: streamOpacity }}
               >
@@ -186,8 +186,8 @@ export function ConcreteScene() {
                   fill="#c2cbb6"
                   opacity=".7"
                 />
-              </motion.g>
-              <motion.g
+              </m.g>
+              <m.g
                 className="pour-finish-mark"
                 style={{ opacity: finishOpacity }}
                 fill="none"
@@ -195,7 +195,7 @@ export function ConcreteScene() {
               >
                 <circle cx="810" cy="365" r="26" />
                 <path d="m799 365 8 8 15-17" strokeWidth="2" />
-              </motion.g>
+              </m.g>
               <g fill="none" stroke="#7c8e70" opacity=".45">
                 <path d="m180 339 283 145m-283-153v16m283 129v16M825 324l60-30m-60 22v16m60-46v16" />
               </g>
@@ -203,24 +203,24 @@ export function ConcreteScene() {
           </div>
           <div className="pour-bottom">
             <div className="pour-caption">
-              <motion.p style={{ opacity: firstOpacity }}>
+              <m.p style={{ opacity: firstOpacity }}>
                 Собираем опалубку.
                 <br />
                 <span>Каждая часть занимает своё место.</span>
-              </motion.p>
-              <motion.p style={{ opacity: secondOpacity }}>
+              </m.p>
+              <m.p style={{ opacity: secondOpacity }}>
                 Заполняем форму бетоном.
                 <br />
                 <span>Основание обретает прочность.</span>
-              </motion.p>
-              <motion.p
+              </m.p>
+              <m.p
                 className="pour-finished-copy"
                 style={{ opacity: finishOpacity }}
               >
                 Единая монолитная плита.
                 <br />
                 <span>Основа для будущего дома.</span>
-              </motion.p>
+              </m.p>
             </div>
             <span className="pour-scroll-hint">
               Продолжайте прокрутку
@@ -228,7 +228,7 @@ export function ConcreteScene() {
           </div>
           <div className="pour-timeline">
             <div>
-              <motion.span
+              <m.span
                 className="pour-timeline-fill"
                 style={{ width: progressWidth }}
               />

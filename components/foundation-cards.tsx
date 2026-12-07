@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ComponentPropsWithoutRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { m, useInView, useReducedMotion } from "motion/react";
 import Image from "next/image";
 
 type Foundation = {
@@ -65,7 +65,7 @@ function FoundationCard({
   const reduced = useReducedMotion();
   const { name, description, photos: [cover] } = item;
   return (
-    <motion.article
+    <m.article
       ref={ref}
       className="foundation-card foundation-reveal"
       initial={false}
@@ -99,7 +99,7 @@ function FoundationCard({
       >
         Смотреть фото
       </button>
-    </motion.article>
+    </m.article>
   );
 }
 

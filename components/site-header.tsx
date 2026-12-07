@@ -22,8 +22,8 @@ export function SiteHeader() {
             className="site-logo"
             src="/logo.png"
             alt="Фаворит-групп — строительная компания"
-            width={1254}
-            height={1254}
+            width={512}
+            height={512}
             sizes="(max-width: 760px) 64px, 80px"
             preload
           />

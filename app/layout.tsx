@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
+import { MotionProvider } from "@/components/motion-provider";
 import { SiteHeader } from "@/components/site-header";
 import { contactDetails } from "@/lib/contact-details";
 import { calculatorLink, siteLinks } from "@/lib/site-navigation";
+import { siteConfig, siteUrl } from "@/lib/site-config";
 import "./globals.css";
 
 const footerLinks = [
@@ -15,17 +17,66 @@ const footerLinks = [
 ];
 
 const manrope = localFont({
-  src: "./fonts/Manrope-Variable.ttf",
+  src: "./fonts/Manrope-Variable.woff",
   variable: "--font-manrope",
   weight: "200 800",
   style: "normal",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 export const metadata: Metadata = {
-  title: "Фаворит-групп — фундаменты под ключ в Московской области",
-  description:
-    "Фундаменты под ключ и дренаж для частных домов в Московской области. 17 лет на рынке, более 32 реализованных объектов. От планировки участка до сдачи объекта.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteConfig.title,
+    template: `%s — ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: [
+    "фундамент под ключ",
+    "фундамент Московская область",
+    "строительство фундамента Подмосковье",
+    "плитный фундамент",
+    "ленточный фундамент",
+    "свайный фундамент",
+    "столбчатый фундамент",
+    "дренаж участка",
+    "монолитные работы",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    siteName: siteConfig.name,
+    url: "/",
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  formatDetection: { telephone: false, email: false, address: false },
+  verification: {
+    yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
+  },
+  other: {
+    "geo.region": "RU-MOS",
+    "geo.placename": siteConfig.region,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: siteConfig.themeColor,
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -33,7 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ru" data-type="service" className={manrope.variable}>
       <body>
         <SiteHeader />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <a
           className="floating-phone"
           href={contactDetails.phoneLink}
@@ -60,8 +111,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 className="footer-logo"
                 src="/logo.png"
                 alt="Фаворит-групп — строительная компания"
-                width={1254}
-                height={1254}
+                width={512}
+                height={512}
                 sizes="144px"
               />
             </Link>

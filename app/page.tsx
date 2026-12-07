@@ -8,17 +8,22 @@ import { FoundationCards } from "@/components/foundation-cards";
 import { ConcreteScene } from "@/components/concrete-scene";
 import { MeasureScene } from "@/components/measure-scene";
 import { FoundationCutaway } from "@/components/foundation-cutaway";
+import { organizationJsonLd } from "@/lib/site-config";
 
 export default function Home() {
   return (
       <main id="main">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: organizationJsonLd() }}
+        />
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow">
-                <span className="square" /> Фундаменты · Московская область
-              </p>
               <h1 id="hero-title">
+                <span className="eyebrow hero-eyebrow">
+                  <span className="square" aria-hidden="true" /> Фундаменты под ключ · Московская область
+                </span>
                 Большие планы.
                 <br />
                 Прочное
@@ -41,7 +46,7 @@ export default function Home() {
             <Image
               className="hero-photo"
               src={heroPhoto}
-              alt=""
+              alt="Схема фундамента в разрезе: монолитная плита, ленты, сваи и армирование в грунте"
               sizes="(max-width: 760px) 100vw, (max-width: 1400px) 53vw, 685px"
               fetchPriority="high"
               loading="eager"
