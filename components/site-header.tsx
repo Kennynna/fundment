@@ -1,19 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { TopicIcon } from "./topic-icon";
-
-const calculatorLink = { href: "/calculator", title: "Калькулятор", icon: "calculator" } as const;
-
-const links = [
-  { href: "/#foundations", title: "Фундаменты", icon: "foundation" },
-  { href: "/#drainage", title: "Дренаж", icon: "drainage" },
-  { href: "/#standards", title: "Принципы", icon: "standards" },
-  { href: "/#approach", title: "Подход", icon: "approach" },
-  calculatorLink,
-] as const;
+import { calculatorLink, siteLinks as links } from "@/lib/site-navigation";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -25,12 +17,20 @@ export function SiteHeader() {
         К содержимому
       </a>
       <div className="wrap header-row">
-        <Link href="/" className="wordmark" onClick={() => setOpen(false)}>
-          Фаворит<span>—</span>групп<span className="brand-dot">.</span>
+        <Link href="/" className="wordmark" aria-label="Фаворит-групп — на главную" onClick={() => setOpen(false)}>
+          <Image
+            className="site-logo"
+            src="/logo.png"
+            alt="Фаворит-групп — строительная компания"
+            width={1254}
+            height={1254}
+            sizes="(max-width: 760px) 64px, 80px"
+            preload
+          />
         </Link>
         <nav className="desktop-nav" aria-label="Основная навигация">
           {links.map(({ href, title }) => (
-            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
+            <Link key={href} href={href} className={href === calculatorLink.href ? "calculator-cta" : undefined} aria-current={pathname === href ? "page" : undefined}>
               {title}
             </Link>
           ))}
@@ -42,7 +42,8 @@ export function SiteHeader() {
           aria-current={pathname === calculatorLink.href ? "page" : undefined}
           onClick={() => setOpen(false)}
         >
-          {calculatorLink.title}
+          <TopicIcon name="calculator" />
+          <span>Калькулятор<span className="calculator-subject">фундамента</span></span>
         </Link>
 
         <button
@@ -78,7 +79,13 @@ export function SiteHeader() {
           }}
         >
           {links.map(({ href, title, icon }, i) => (
-            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>
+            <Link
+              key={href}
+              href={href}
+              className={href === calculatorLink.href ? "calculator-cta" : undefined}
+              aria-current={pathname === href ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
               <span aria-hidden="true">0{i + 1}</span>
               {title}
               <span aria-hidden="true"><TopicIcon name={icon} /></span>

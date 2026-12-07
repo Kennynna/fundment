@@ -91,17 +91,17 @@ export default function Home() {
             </div>
             <div className="monolith-grid">
               <Image
-                src="/images/monolith-frame.webp"
-                alt="Многоуровневая монолитная конструкция с бетонными стенами и лестницами"
-                width={1440}
-                height={1440}
+                src="/images/monolith-concrete-frame.webp"
+                alt="Двухэтажный монолитный железобетонный каркас с колоннами и перекрытиями"
+                width={1600}
+                height={1600}
                 sizes="(max-width: 760px) 100vw, (max-width: 1440px) 50vw, 650px"
               />
               <Image
-                src="/images/monolith-arches.webp"
-                alt="Монолитная конструкция с криволинейными стенами и арочными проёмами"
-                width={1440}
-                height={1440}
+                src="/images/monolith-concrete-house.webp"
+                alt="Монолитный дом с бетонными стенами, балконами и консольными перекрытиями"
+                width={1600}
+                height={1600}
                 sizes="(max-width: 760px) 100vw, (max-width: 1440px) 50vw, 650px"
               />
             </div>

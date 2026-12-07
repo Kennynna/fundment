@@ -18,7 +18,7 @@ export function FoundationCalculator() {
           <div className={styles.quote}>
             <p>Расчёт предварительный. Для точной сметы свяжитесь с нами, чтобы обсудить проект и условия на участке.</p>
             <div className={styles.actions}>
-              <Link className="btn btn-primary" href="/#project">Запросить точную смету</Link>
+              <button className="btn btn-primary">Запросить точную смету</button>
               <a className={styles.link} href={contactDetails.phoneLink}>{contactDetails.phone}</a>
             </div>
           </div>

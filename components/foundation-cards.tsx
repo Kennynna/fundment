@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ComponentPropsWithoutRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import Image from "next/image";
 
@@ -103,6 +103,40 @@ function FoundationCard({
   );
 }
 
+function GalleryButton({ onPress, ...props }: Omit<ComponentPropsWithoutRef<"button">, "onClick" | "type"> & {
+  onPress: () => void;
+}) {
+  const start = useRef<{ id: number; x: number; y: number } | null>(null);
+
+  return (
+    <button
+      {...props}
+      type="button"
+      onTouchStart={(event) => {
+        const touch = event.touches[0];
+        start.current = event.touches.length === 1
+          ? { id: touch.identifier, x: touch.clientX, y: touch.clientY }
+          : null;
+      }}
+      onTouchCancel={() => { start.current = null; }}
+      onTouchEnd={(event) => {
+        const origin = start.current;
+        start.current = null;
+        const touch = event.changedTouches[0];
+        if (!origin || !touch || touch.identifier !== origin.id || !event.cancelable) return;
+        const moved = Math.hypot(touch.clientX - origin.x, touch.clientY - origin.y);
+        const target = document.elementFromPoint(touch.clientX, touch.clientY);
+        if (moved <= 12 && target && event.currentTarget.contains(target)) {
+          // Handle the tap even when the browser omits the click after a swipe.
+          event.preventDefault();
+          onPress();
+        }
+      }}
+      onClick={onPress}
+    />
+  );
+}
+
 export function FoundationCards() {
   const dialog = useRef<HTMLDialogElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -127,6 +161,7 @@ export function FoundationCards() {
             item={item}
             index={index}
             onOpen={() => {
+              touchStart.current = null;
               setFoundation(item);
               setPhotoIndex(0);
               dialog.current?.showModal();
@@ -138,7 +173,8 @@ export function FoundationCards() {
         ref={dialog}
         className="foundation-gallery"
         aria-labelledby={titleId}
-        onClose={() => {
+        onClose={(event) => {
+          if (event.currentTarget.open) return;
           setFoundation(null);
           touchStart.current = null;
         }}
@@ -152,9 +188,9 @@ export function FoundationCards() {
       >
         <div className="foundation-gallery-header">
           <h2 id={titleId}>{foundation?.name}</h2>
-          <button type="button" aria-label="Закрыть галерею" onClick={() => dialog.current?.close()}>
+          <GalleryButton aria-label="Закрыть галерею" onPress={() => dialog.current?.close()}>
             ×
-          </button>
+          </GalleryButton>
         </div>
         {photo && (
           <div
@@ -176,28 +212,37 @@ export function FoundationCards() {
               }
             }}
           >
-            <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 94vw, 880px" loading="eager" />
+            <Image
+              key={photo.src}
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(max-width: 760px) 94vw, 880px"
+              loading="eager"
+              draggable={false}
+            />
           </div>
         )}
         {foundation && count > 1 && (
-          <div className="foundation-gallery-controls">
-            <button type="button" aria-label="Предыдущее фото" onClick={() => showPhoto(-1)}>Назад</button>
+          <>
+            <div className="foundation-gallery-controls">
+              <GalleryButton aria-label="Предыдущее фото" onPress={() => showPhoto(-1)}><span aria-hidden="true">←</span> Назад</GalleryButton>
+              <span className="foundation-gallery-counter" aria-live="polite" aria-atomic="true">{photoIndex + 1} / {count}</span>
+              <GalleryButton aria-label="Следующее фото" onPress={() => showPhoto(1)}>Далее <span aria-hidden="true">→</span></GalleryButton>
+            </div>
             <div className="foundation-gallery-thumbnails" role="group" aria-label="Фотографии фундамента">
               {foundation.photos.map((item, index) => (
-                <button
-                  type="button"
+                <GalleryButton
                   key={item.src}
                   aria-label={`Фото ${index + 1}: ${item.alt}`}
                   aria-pressed={index === photoIndex}
-                  onClick={() => setPhotoIndex(index)}
+                  onPress={() => setPhotoIndex(index)}
                 >
-                  <Image src={item.src} alt="" fill sizes="56px" />
-                </button>
+                  <Image src={item.src} alt="" fill sizes="(max-width: 760px) 56px, 72px" />
+                </GalleryButton>
               ))}
             </div>
-            <button type="button" aria-label="Следующее фото" onClick={() => showPhoto(1)}>Далее</button>
-            <span className="sr-only" aria-live="polite">Фото {photoIndex + 1} из {count}</span>
-          </div>
+          </>
         )}
       </dialog>
     </>
