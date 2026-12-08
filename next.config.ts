@@ -6,6 +6,8 @@ if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL) 
   );
 }
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
+
 const staticAssetCache = "public, max-age=2592000, stale-while-revalidate=86400";
 
 const nextConfig: NextConfig = {
@@ -16,6 +18,20 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2592000,
+  },
+  // Склейка зеркал: www.домен ↔ домен. Главным считается адрес из NEXT_PUBLIC_SITE_URL.
+  async redirects() {
+    if (!siteUrl) return [];
+    const { host } = new URL(siteUrl);
+    const mirror = host.startsWith("www.") ? host.slice(4) : `www.${host}`;
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: mirror.replaceAll(".", "\\.") }],
+        destination: `${siteUrl}/:path*`,
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

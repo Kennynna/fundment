@@ -25,7 +25,7 @@ export function SiteHeader() {
             width={512}
             height={512}
             sizes="(max-width: 760px) 64px, 80px"
-            preload
+            loading="eager"
           />
         </Link>
         <nav className="desktop-nav" aria-label="Основная навигация">
