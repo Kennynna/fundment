@@ -1,12 +1,12 @@
 import { contactDetails } from "@/lib/contact-details";
 
 /**
- * Боевой адрес сайта без слеша в конце.
- * Задаётся переменной окружения NEXT_PUBLIC_SITE_URL (например, в .env.production
- * или в настройках хостинга). От него строятся canonical, sitemap, robots и Open Graph.
+ * Боевой адрес сайта без слеша в конце. От него строятся canonical, sitemap,
+ * robots и Open Graph. Переменная NEXT_PUBLIC_SITE_URL нужна, только если
+ * адрес надо временно подменить (например, для тестового стенда).
  */
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://fav-group.ru"
 ).replace(/\/+$/, "");
 
 export const siteConfig = {
@@ -31,6 +31,8 @@ export const services = [
   { name: "Точечный дренаж", description: "Сбор дождевой и талой воды под водостоками и у входной группы." },
   { name: "Линейный дренаж", description: "Водоотводные лотки вдоль дорожек, террас и площадок." },
   { name: "Глубинный дренаж", description: "Подземная система дренажных труб для отвода грунтовых вод." },
+  { name: "Фундамент под склад", description: "Фундаменты под складские здания с расчётом нагрузок от каркаса, оборудования и грузов." },
+  { name: "Строительство частных домов", description: "Строительство частных домов, начиная с фундамента." },
   { name: "Монолитные конструкции", description: "Монолитный железобетон по проекту, в том числе многоуровневые конструкции." },
 ] as const;
 

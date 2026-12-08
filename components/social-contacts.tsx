@@ -5,14 +5,12 @@ const channels = [
   {
     name: "Telegram",
     icon: "/icons/telegram.svg",
-    description: "Проект, вопросы и фотографии участка",
     url: contactDetails.telegram,
     className: "telegram",
   },
   {
     name: "WhatsApp",
     icon: "/icons/whatsapp.svg",
-    description: "Обсудить фундамент или дренаж",
     url: contactDetails.whatsapp,
     className: "whatsapp",
   },
@@ -44,7 +42,6 @@ export function SocialContacts() {
             </span>
             <span className="social-channel-copy">
               <strong>{channel.name}</strong>
-              <span>{channel.description}</span>
             </span>
           </a>
         ))}

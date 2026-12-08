@@ -1,35 +1,91 @@
 "use client";
 
-import { useId, useRef } from "react";
-import { m, useScroll, useTransform } from "motion/react";
+import { useId, useRef, useSyncExternalStore, type RefObject } from "react";
+import { m, useScroll, useTransform, type MotionValue } from "motion/react";
+
+// На телефонах и при «уменьшении движения» сцена статична: без длинной
+// прокрутки и без вычислений на каждом кадре.
+const STATIC_QUERY = "(max-width: 760px), (prefers-reduced-motion: reduce)";
+
+function subscribe(onChange: () => void) {
+  const query = window.matchMedia(STATIC_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+type Value = MotionValue<number> | number;
+
+type SceneValues = {
+  leftX: Value;
+  rightX: Value;
+  fillHeight: Value;
+  streamOpacity: Value;
+  finishOpacity: Value;
+  firstOpacity: Value;
+  secondOpacity: Value;
+  progressWidth: MotionValue<string> | string;
+};
+
+const staticValues: SceneValues = {
+  leftX: 0,
+  rightX: 0,
+  fillHeight: 300,
+  streamOpacity: 0,
+  finishOpacity: 1,
+  firstOpacity: 0,
+  secondOpacity: 0,
+  progressWidth: "100%",
+};
 
 export function ConcreteScene() {
+  const isStatic = useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(STATIC_QUERY).matches,
+    () => false,
+  );
+  return isStatic ? <SceneMarkup values={staticValues} /> : <AnimatedScene />;
+}
+
+function AnimatedScene() {
   const ref = useRef<HTMLElement>(null);
-  const clipId = useId().replaceAll(":", "");
   const { scrollYProgress: progress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
   });
-  const leftX = useTransform(progress, [0, 0.34], [-270, 0]);
-  const rightX = useTransform(progress, [0, 0.34], [270, 0]);
-  const fillHeight = useTransform(progress, [0.38, 0.86], [0, 300]);
-  const streamOpacity = useTransform(
-    progress,
-    [0.32, 0.38, 0.79, 0.88],
-    [0, 1, 1, 0],
-  );
-  const finishOpacity = useTransform(progress, [0.84, 1], [0, 1]);
-  const firstOpacity = useTransform(progress, [0.27, 0.37], [1, 0]);
-  const secondOpacity = useTransform(
-    progress,
-    [0.28, 0.38, 0.78, 0.88],
-    [0, 1, 1, 0],
-  );
-  const progressWidth = useTransform(progress, [0, 1], ["0%", "100%"]);
+  const values: SceneValues = {
+    leftX: useTransform(progress, [0, 0.34], [-270, 0]),
+    rightX: useTransform(progress, [0, 0.34], [270, 0]),
+    fillHeight: useTransform(progress, [0.38, 0.86], [0, 300]),
+    streamOpacity: useTransform(progress, [0.32, 0.38, 0.79, 0.88], [0, 1, 1, 0]),
+    finishOpacity: useTransform(progress, [0.84, 1], [0, 1]),
+    firstOpacity: useTransform(progress, [0.27, 0.37], [1, 0]),
+    secondOpacity: useTransform(progress, [0.28, 0.38, 0.78, 0.88], [0, 1, 1, 0]),
+    progressWidth: useTransform(progress, [0, 1], ["0%", "100%"]),
+  };
+  return <SceneMarkup sectionRef={ref} values={values} />;
+}
+
+function SceneMarkup({
+  sectionRef,
+  values: {
+    leftX,
+    rightX,
+    fillHeight,
+    streamOpacity,
+    finishOpacity,
+    firstOpacity,
+    secondOpacity,
+    progressWidth,
+  },
+}: {
+  sectionRef?: RefObject<HTMLElement | null>;
+  values: SceneValues;
+}) {
+  const clipId = useId().replaceAll(":", "");
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       id="concrete"
       className="pour-section"
       aria-labelledby="pour-title"

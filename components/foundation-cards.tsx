@@ -7,6 +7,7 @@ import Image from "next/image";
 type Foundation = {
   name: string;
   description: string;
+  use: string;
   photos: { src: string; alt: string }[];
 };
 
@@ -14,6 +15,7 @@ const foundations: Foundation[] = [
   {
     name: "Плитный фундамент",
     description: "Монолитная плита под всей площадью здания.",
+    use: "Для слабых и пучинистых грунтов, домов из газобетона, кирпича и монолита. Плита сразу служит основанием пола первого этажа.",
     photos: [
       { src: "/images/foundation-slab.webp", alt: "Монолитная бетонная плита в деревянной опалубке" },
       { src: "/images/foundation-slab-1.webp", alt: "Залитая плита с выпусками арматуры рядом с деревянным каркасом дома" },
@@ -24,6 +26,7 @@ const foundations: Foundation[] = [
   {
     name: "Свайный фундамент",
     description: "Опоры, передающие нагрузку на нижние слои грунта.",
+    use: "Для участков с перепадом рельефа, слабыми грунтами и высоким уровнем грунтовых вод. Сваи объединяются монолитным ростверком.",
     photos: [
       { src: "/images/foundation-piles.webp", alt: "Бетонные сваи с ростверком и буровая установка" },
       { src: "/images/foundation-piles-1.webp", alt: "Ряды бетонных свай с выпусками арматуры у строящегося дома" },
@@ -33,6 +36,7 @@ const foundations: Foundation[] = [
   {
     name: "Ленточный фундамент",
     description: "Непрерывная опора под несущими стенами.",
+    use: "Для домов с тяжёлыми стенами из кирпича, блоков и монолита, в том числе с цокольным этажом или подвалом.",
     photos: [
       { src: "/images/foundation-strip.webp", alt: "Бетонные ленты по периметру и под внутренними стенами" },
       { src: "/images/foundation-strip-1.webp", alt: "Бетонная лента в опалубке с выпусками арматуры" },
@@ -43,6 +47,7 @@ const foundations: Foundation[] = [
   {
     name: "Столбчатый фундамент",
     description: "Отдельные опоры в расчётных точках здания.",
+    use: "Экономичное решение для каркасных и деревянных домов, бань, веранд и хозяйственных построек.",
     photos: [
       { src: "/images/foundation-columns.webp", alt: "Отдельные бетонные опоры на участке" },
       { src: "/images/foundation-columns-1.webp", alt: "Бетонные столбы под деревянными балками" },
@@ -63,7 +68,7 @@ function FoundationCard({
   const ref = useRef<HTMLElement>(null);
   const seen = useInView(ref, { once: true, amount: 0.12 });
   const reduced = useReducedMotion();
-  const { name, description, photos: [cover] } = item;
+  const { name, description, use, photos: [cover] } = item;
   return (
     <m.article
       ref={ref}
@@ -81,6 +86,7 @@ function FoundationCard({
       }}
     >
       <h3>{name}</h3>
+      <p className="foundation-card-use">{use}</p>
       <figure className="foundation-card-photo">
         <Image
           src={cover.src}

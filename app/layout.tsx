@@ -12,6 +12,7 @@ import "./globals.css";
 const footerLinks = [
   { href: "/", title: "Главная" },
   ...siteLinks.filter(({ href }) => href !== calculatorLink.href),
+  { href: "/#faq", title: "Вопросы" },
   { href: "/#project", title: "Контакты" },
   calculatorLink,
 ];

@@ -36,16 +36,6 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link
-          className="mobile-calculator-link"
-          href={calculatorLink.href}
-          aria-current={pathname === calculatorLink.href ? "page" : undefined}
-          onClick={() => setOpen(false)}
-        >
-          <TopicIcon name="calculator" />
-          <span>Калькулятор<span className="calculator-subject">фундамента</span></span>
-        </Link>
-
         <button
           type="button"
           className="menu-button"
@@ -78,7 +68,7 @@ export function SiteHeader() {
             }
           }}
         >
-          {links.map(({ href, title, icon }, i) => (
+          {links.map(({ href, title, icon }) => (
             <Link
               key={href}
               href={href}
@@ -86,7 +76,6 @@ export function SiteHeader() {
               aria-current={pathname === href ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
-              <span aria-hidden="true">0{i + 1}</span>
               {title}
               <span aria-hidden="true"><TopicIcon name={icon} /></span>
             </Link>

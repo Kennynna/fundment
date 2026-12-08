@@ -8,6 +8,7 @@ import { FoundationCards } from "@/components/foundation-cards";
 import { ConcreteScene } from "@/components/concrete-scene";
 import { MeasureScene } from "@/components/measure-scene";
 import { FoundationCutaway } from "@/components/foundation-cutaway";
+import { FaqSection } from "@/components/faq-section";
 import { organizationJsonLd } from "@/lib/site-config";
 
 export default function Home() {
@@ -53,7 +54,7 @@ export default function Home() {
             />
           </div>
           <div className="wrap hero-foot">
-            <p>Работаем с частными заказчиками в Подмосковье</p>
+            <p>Работаем по всей Московской области — с частными и коммерческими заказчиками</p>
           </div>
         </section>
         <div className="trust-ribbon">
@@ -84,6 +85,7 @@ export default function Home() {
             </Link>
           </div>
         </section>
+        <TrustSection />
         <DrainageSection />
         <section className="section monolith" aria-labelledby="monolith-title">
           <div className="wrap">
@@ -114,7 +116,6 @@ export default function Home() {
         </section>
         <FoundationCutaway />
         <ConcreteScene />
-        <TrustSection />
         <section id="approach" className="section approach">
           <div className="wrap">
             <div className="section-heading">
@@ -169,6 +170,7 @@ export default function Home() {
             <MeasureScene />
           </div>
         </section>
+        <FaqSection />
         <section id="project" className="project-section">
           <div className="wrap project-conversion">
             <div className="project-conversion-copy">
@@ -179,8 +181,8 @@ export default function Home() {
               </h2>
               <p>
                 Напишите или позвоните нам. Обсудим будущий дом, условия
-                участка в Московской области, состав работ и сроки строительства
-                фундамента или устройства дренажа.
+                участка в Московской области, состав работ, сроки и стоимость
+                фундамента под ключ или устройства дренажа.
               </p>
               <div className="project-tags">
                 <span>Расположение участка</span>
